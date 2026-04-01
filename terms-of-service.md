@@ -51,4 +51,4 @@ We reserve the right to update or modify these Terms at any time without prior n
 ---
 
 ## 7. Contact
-For support, bug reports, or inquiries regarding these terms, please visit our [Support Server/Link].
+For support, bug reports, or inquiries regarding these terms, please reach out via DM to the developer @marsad0408.

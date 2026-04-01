@@ -53,6 +53,4 @@ We may update this Privacy Policy from time to time. Any changes will be reflect
 ---
 
 ## 8. Contact Us
-If you have any questions about this Privacy Policy or your data, please reach out via:
-* **Discord Support Server:** [Insert Link]
-* **GitHub:** [Insert Repository Link]
+If you have any questions about this Privacy Policy or your data, please reach out via DM to the developer @marsad0408.
