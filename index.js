@@ -24,7 +24,7 @@ client.once(Events.ClientReady, async (readyClient) => {
 
 client.on(Events.InteractionCreate, async (interaction) => {
 
-    // if (!interaction.guild) return;
+    if (!interaction.guild) return;
 
     // const permissions = interaction.memberPermissions; // This is the BitField object
     // const roles = interaction.member.roles; // This is the Array of IDs in your object
