@@ -24,11 +24,15 @@ const rest = new REST({ version: '10' }).setToken(process.env.DISCORD_TOKEN);
         console.log('Started refreshing application (/) commands.');
 
         // CHANGED: Added Guild ID to register commands specifically to your test server
+        // await rest.put(
+        //     Routes.applicationGuildCommands(
+        //         process.env.CLIENT_ID,
+        //         process.env.GUILD_ID // Add this to your .env
+        //     ),
+        //     { body: commands },
+        // );
         await rest.put(
-            Routes.applicationGuildCommands(
-                process.env.CLIENT_ID,
-                process.env.GUILD_ID // Add this to your .env
-            ),
+            Routes.applicationCommands(process.env.CLIENT_ID),
             { body: commands },
         );
 
