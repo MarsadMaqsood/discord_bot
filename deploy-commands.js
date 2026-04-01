@@ -5,6 +5,7 @@ const commands = [
     new SlashCommandBuilder().setName('hello').setDescription('Greets the user'),
     //commands to add a single user or the bulk user into the database
     new SlashCommandBuilder().setName('redeem').setDescription('Redeems a gift code').addStringOption(option => option.setName('code').setDescription('Enter the gift code').setRequired(true)),
+    new SlashCommandBuilder().setName('profile').setDescription('Shows the profile of a user').addStringOption(option => option.setName('player_id').setDescription('Enter the player ID').setRequired(true)),
     //take a single input from user
     new SlashCommandBuilder().setName('add-user').setDescription('Adds a user to the database'),
     //take a bulk input from the user

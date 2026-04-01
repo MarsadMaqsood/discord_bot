@@ -135,8 +135,8 @@ class WOSService {
 
             if (response.data.code === 0 || response.data.msg === "success") {
                 // Join the cookies into a single string for the next request
-                const cookie = response.headers['set-cookie']?.join('; ');
-                return { success: true, cookie: cookie };
+                const cookie = response.headers['set-cookie']?.join('; ') ?? '';
+                return { success: true, cookie: cookie, data: response.data.data };
             }
 
             return { success: false, msg: response.data.msg };

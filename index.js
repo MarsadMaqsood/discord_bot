@@ -26,23 +26,23 @@ client.on(Events.InteractionCreate, async (interaction) => {
 
     // if (!interaction.guild) return;
 
-    const permissions = interaction.memberPermissions; // This is the BitField object
-    const roles = interaction.member.roles; // This is the Array of IDs in your object
+    // const permissions = interaction.memberPermissions; // This is the BitField object
+    // const roles = interaction.member.roles; // This is the Array of IDs in your object
 
-    // 3. Define your logic
-    // Admin check: Administrator or ManageMessages
-    const isModOrAdmin = permissions.has(PermissionsBitField.Flags.Administrator) ||
-        permissions.has(PermissionsBitField.Flags.ManageMessages);
+    // // 3. Define your logic
+    // // Admin check: Administrator or ManageMessages
+    // const isModOrAdmin = permissions.has(PermissionsBitField.Flags.Administrator) ||
+    //     permissions.has(PermissionsBitField.Flags.ManageMessages);
 
-    // Specific Role check (using the ID from your logs: '1299695037722001428')
-    const hasSpecialRole = roles.includes('1299695037722001428');
+    // // Specific Role check (using the ID from your logs: '1299695037722001428')
+    // const hasSpecialRole = roles.includes('1299695037722001428');
 
-    if (!isModOrAdmin && !hasSpecialRole) {
-        return await interaction.reply({
-            content: "🚫 **Error**: You do not have permission to use the Whiteout Survival Bot.",
-            ephemeral: true
-        });
-    }
+    // if (!isModOrAdmin && !hasSpecialRole) {
+    //     return await interaction.reply({
+    //         content: "🚫 **Error**: You do not have permission to use the Whiteout Survival Bot.",
+    //         ephemeral: true
+    //     });
+    // }
 
 
     // --- 1. SLASH COMMAND HANDLERS ---
@@ -68,6 +68,52 @@ client.on(Events.InteractionCreate, async (interaction) => {
                 embeds: [embed],
                 ephemeral: true
             });
+        }
+
+        if (interaction.commandName === 'profile') {
+            const targetId = interaction.options.getString('player_id');
+            await interaction.deferReply();
+
+            try {
+                // 1. Get data from your existing service
+                const response = await wosService.login(targetId);
+                const playerData = response.data;
+
+                console.log(playerData);
+
+                if (!playerData) {
+                    return interaction.editReply("❌ Player not found or API error.");
+                }
+
+                let level = playerData.stove_lv;
+                //if level is greater than 31 then subtract 30 and divide by 5
+                if (level > 31) {
+                    level = (level - 30) / 5;
+                }
+
+                // 2. Construct the Embed
+                const profileEmbed = new EmbedBuilder()
+                    .setColor(0x00FFFF)
+                    // .setTitle(`❄️ Player Profile: ${playerData.nickname}`)
+                    .setThumbnail(playerData.avatar_image) // This displays the picture!
+                    .setAuthor({
+                        iconURL: playerData.stove_lv_content,
+                        name: `  ${playerData.nickname}`,
+                    })
+                    .addFields(
+                        { name: '🆔 Player ID', value: `\`${targetId}\``, inline: false },
+                        { name: '📈 Level', value: `${level}`, inline: false },
+                        { name: '🗺️ State', value: `${playerData.kid}`, inline: false },
+                    )
+                    .setTimestamp()
+                    .setFooter({ text: 'Whiteout Survival Stats' });
+
+                await interaction.editReply({ embeds: [profileEmbed] });
+
+            } catch (err) {
+                console.error(err);
+                await interaction.editReply("⚠️ Failed to fetch profile data.");
+            }
         }
 
         // ADD USER COMMAND
