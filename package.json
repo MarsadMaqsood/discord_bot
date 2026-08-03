@@ -12,7 +12,7 @@
   "type": "commonjs",
   "dependencies": {
     "@google/generative-ai": "^0.24.1",
-    "axios": "^1.16.0",
+    "axios": "^1.18.0",
     "better-sqlite3": "^12.8.0",
     "discord.js": "^14.26.0",
     "dotenv": "^17.3.1",
